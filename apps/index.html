@@ -45,7 +45,7 @@
     <section class="wrap page-intro">
       <h1>Arc apps</h1>
       <p>Choose your screen and see what Arc looks like on it. The apps are in alpha and connect to an <a href="https://github.com/arc-media-server/arc-media-server#running-with-docker">Arc server you can reach</a>.</p>
-      <nav class="jump-links" aria-label="Platforms"><a href="#apple">Apple TV</a><a href="#android">Android TV &amp; Google TV</a><a href="#phones">Phones &amp; tablets</a><a href="#smart-tv">LG &amp; Samsung TVs</a><a href="#roku">Roku</a><a href="#kodi">Kodi</a></nav>
+      <nav class="jump-links" aria-label="Platforms"><a href="#apple">Apple TV</a><a href="#iphone">iPhone &amp; iPad</a><a href="#android">Android TV &amp; Google TV</a><a href="#android-phones">Android phones &amp; tablets</a><a href="#smart-tv">LG &amp; Samsung TVs</a><a href="#roku">Roku</a><a href="#kodi">Kodi</a></nav>
     </section>
 
     <section class="wrap app-gallery" id="apple" aria-labelledby="apple-heading">
@@ -69,6 +69,35 @@
           <figure>
             <a href="../assets/tv-show-episodes.webp" aria-label="Open episodes screenshot for Apple TV"><img loading="lazy" src="../assets/tv-show-episodes.webp" alt="The episode row for Severance on Apple TV"></a>
             <figcaption>Episodes</figcaption>
+          </figure>
+      </div>
+    </section>
+
+    <section class="wrap app-gallery" id="iphone" aria-labelledby="iphone-heading">
+      <div class="section-heading">
+        <div>
+          <h2 id="iphone-heading">iPhone &amp; iPad</h2>
+          <p>iOS and iPadOS 18+</p>
+          <p>The same app as on Apple TV, with a touch interface. Build with Xcode on a Mac.</p>
+        </div>
+        <a class="button" href="https://github.com/arc-media-server/arc-apple#iphone-and-ipad">iPhone and iPad setup</a>
+      </div>
+      <div class="gallery-grid phones" data-count="4">
+          <figure>
+            <a href="../assets/apps/iphone-home.webp" aria-label="Open home screenshot for iPhone"><img loading="lazy" src="../assets/apps/iphone-home.webp" alt="Arc Home on iPhone, with Watch Together"></a>
+            <figcaption>Home</figcaption>
+          </figure>
+          <figure>
+            <a href="../assets/apps/iphone-show.webp" aria-label="Open episodes screenshot for iPhone"><img loading="lazy" src="../assets/apps/iphone-show.webp" alt="The Last of Us’ page in Arc on iPhone"></a>
+            <figcaption>Episodes</figcaption>
+          </figure>
+          <figure>
+            <a href="../assets/apps/iphone-film.webp" aria-label="Open film details screenshot for iPhone"><img loading="lazy" src="../assets/apps/iphone-film.webp" alt="Interstellar’s page in Arc on iPhone"></a>
+            <figcaption>Film details</figcaption>
+          </figure>
+          <figure>
+            <a href="../assets/apps/iphone-library.webp" aria-label="Open library screenshot for iPhone"><img loading="lazy" src="../assets/apps/iphone-library.webp" alt="The Movies library in Arc on iPhone"></a>
+            <figcaption>Library</figcaption>
           </figure>
       </div>
     </section>
@@ -102,35 +131,15 @@
       </div>
     </section>
 
-    <section class="wrap app-gallery" id="phones" aria-labelledby="phones-heading">
+    <section class="wrap app-gallery" id="android-phones" aria-labelledby="android-phones-heading">
       <div class="section-heading">
         <div>
-          <h2 id="phones-heading">Phones &amp; tablets</h2>
-          <p>iPhone and iPad · iOS 18+ &nbsp;·&nbsp; Android phones and tablets · Android 8.0+</p>
-          <p>The same apps as on the TV, with a touch interface.</p>
+          <h2 id="android-phones-heading">Android phones &amp; tablets</h2>
+          <p>Android 8.0+</p>
+          <p>The same app as on Android TV, with a touch interface. Download the alpha APK and install it.</p>
         </div>
+        <a class="button" href="https://github.com/arc-media-server/arc-android/releases">Android APK releases</a>
       </div>
-      <h3 class="gallery-label">iPhone</h3>
-      <div class="gallery-grid phones" data-count="4">
-          <figure>
-            <a href="../assets/apps/iphone-home.webp" aria-label="Open home screenshot for iPhone"><img loading="lazy" src="../assets/apps/iphone-home.webp" alt="Arc Home on iPhone, with Watch Together"></a>
-            <figcaption>Home</figcaption>
-          </figure>
-          <figure>
-            <a href="../assets/apps/iphone-show.webp" aria-label="Open episodes screenshot for iPhone"><img loading="lazy" src="../assets/apps/iphone-show.webp" alt="The Last of Us’ page in Arc on iPhone"></a>
-            <figcaption>Episodes</figcaption>
-          </figure>
-          <figure>
-            <a href="../assets/apps/iphone-film.webp" aria-label="Open film details screenshot for iPhone"><img loading="lazy" src="../assets/apps/iphone-film.webp" alt="Blade Runner 2049’s page in Arc on iPhone"></a>
-            <figcaption>Film details</figcaption>
-          </figure>
-          <figure>
-            <a href="../assets/apps/iphone-library.webp" aria-label="Open library screenshot for iPhone"><img loading="lazy" src="../assets/apps/iphone-library.webp" alt="The Movies library in Arc on iPhone"></a>
-            <figcaption>Library</figcaption>
-          </figure>
-      </div>
-      <a class="button gallery-button" href="https://github.com/arc-media-server/arc-apple#iphone-and-ipad">iPhone and iPad setup</a>
-      <h3 class="gallery-label">Android</h3>
       <div class="gallery-grid phones" data-count="4">
           <figure>
             <a href="../assets/apps/android-phone-home.webp" aria-label="Open home screenshot for Android phones"><img loading="lazy" src="../assets/apps/android-phone-home.webp" alt="Arc Home on an Android phone"></a>
@@ -149,7 +158,6 @@
             <figcaption>Library</figcaption>
           </figure>
       </div>
-      <a class="button gallery-button" href="https://github.com/arc-media-server/arc-android/releases">Android APK releases</a>
     </section>
 
     <section class="wrap app-gallery" id="smart-tv" aria-labelledby="smart-tv-heading">
