@@ -194,6 +194,8 @@ h3 { font-size: clamp(1.55rem, 2.3vw, 2.05rem); font-weight: 680; }
 .gallery-grid figcaption { margin-top: .55rem; }
 .gallery-grid.phones { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .gallery-grid.phones img { aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top; }
+.gallery-grid.tablets { margin-top: 1.5rem; }
+.gallery-grid.tablets img { aspect-ratio: auto; }
 .gallery-note { font-size: .875rem; padding-block: 0 2rem; }
 
 .roadmap-board {
