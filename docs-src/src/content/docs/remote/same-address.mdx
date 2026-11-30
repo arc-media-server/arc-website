@@ -1,0 +1,45 @@
+---
+title: One address at home and away
+description: Use the same Arc URL on your LAN, over a Tailscale subnet route and when sharing with friends.
+---
+
+Use one HTTPS address, such as `https://arc.example.com`, for Arc on your home Wi-Fi and for
+friends outside your home. With **split DNS**, your home DNS server points that name at the
+reverse proxy's LAN address. Public DNS points the same name at your public reverse proxy
+endpoint. The proxy forwards both routes to Arc.
+
+## Set up the hostname
+
+1. Set up [the reverse proxy](/docs/remote/reverse-proxy/) with a certificate for
+   `arc.example.com`. In Arc, save that exact URL as **Public server URL** under
+   **Settings → Access & devices**. A public hostname also gives friend invites an address
+   they can use away from your home.
+2. Set the public DNS record to the address where outside visitors can reach your proxy. In
+   your local DNS service, such as AdGuard Home, add a rewrite that resolves the same hostname
+   to the proxy's LAN IP, for example `192.168.1.10`.
+3. In Arc's **Network** settings, add the address Arc actually sees from the proxy to
+   **Trusted proxies**. Have the proxy pass the visitor's address as well as the forwarded
+   protocol. Keep the trusted proxy list limited to your actual proxies.
+4. Add your household's subnet, for example `192.168.1.0/24`, under **Home networks**. Enable
+   **Skip the password at home** if you want the profile picker to open directly for household
+   devices on that network.
+
+For a Tailscale device using an advertised LAN subnet, configure it to use your home DNS for
+this hostname and route the proxy's LAN address through the subnet router. Arc decides whether
+that request is at home from the visitor address it sees. If the subnet router rewrites the
+source to its own LAN IP, treat that route as household access and limit who can use it.
+
+## Check what each visitor sees
+
+Use a private browser window for each check.
+
+| Visitor | What they see |
+| --- | --- |
+| Household member on the LAN, or over a subnet route Arc recognises as home | With **Skip the password at home** enabled, Arc opens the profile picker. A protected profile still asks for its PIN. |
+| Household member connecting over the public route | Arc asks for the household password, then lets them pick their profile. |
+| Friend connecting over the public route | They use their own friend sign-in and see their account and shared libraries. |
+
+For the public check, turn off Wi-Fi and any VPN on the phone you test with. If the LAN path
+works by IP but the hostname asks for a password, check that local DNS returns the proxy's LAN
+address, the hostname matches **Public server URL**, and Arc receives a visitor address that
+matches **Home networks**. The hostname alone gives visitors no household access.

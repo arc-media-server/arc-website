@@ -40,10 +40,10 @@ export default defineConfig({
       ],
       sidebar: [
         { label: 'Start here', items: ['index', 'install', 'first-run', 'metadata-keys'] },
-        { label: 'Your library', items: ['libraries/add', 'libraries/naming', 'libraries/episode-orders', 'libraries/fix-match', 'libraries/health'] },
-        { label: 'Watching', items: ['watching/apps', 'watching/playback', 'watching/hardware'] },
+        { label: 'Your library', items: ['libraries/add', 'libraries/naming', 'libraries/episode-orders', 'libraries/fix-match', 'libraries/health', 'libraries/organise-and-queue'] },
+        { label: 'Watching', items: ['watching/apps', 'watching/playback', 'watching/downloads', 'watching/watch-together', 'watching/hardware'] },
         { label: 'People', items: ['people/profiles', 'people/friends'] },
-        { label: 'Away from home', items: ['remote/remote-access', 'remote/reverse-proxy'] },
+        { label: 'Away from home', items: ['remote/remote-access', 'remote/reverse-proxy', 'remote/same-address'] },
         { label: 'Looking after Arc', items: ['maintenance/backups', 'maintenance/moving-from-plex-jellyfin', 'maintenance/troubleshooting'] },
         { label: 'Developers', items: ['developers', 'developers/client-integration', ...openAPISidebarGroups] },
       ],
