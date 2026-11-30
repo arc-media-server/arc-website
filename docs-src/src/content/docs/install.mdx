@@ -1,22 +1,28 @@
 ---
 title: Install Arc
-description: Run Arc Media Server with Docker on Linux, Unraid, a NAS, Windows or a Mac.
+description: Install Arc Media Server with Docker or use the Windows and macOS release installers.
 ---
 
 import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 
-Arc runs in Docker. There are images for ordinary PCs and NAS boxes (amd64) and for 64-bit ARM
-computers (arm64), and they include everything Arc needs, FFmpeg included.
+Arc runs in Docker on PCs, NAS boxes and 64-bit ARM computers. The container includes FFmpeg.
+For Windows or macOS, you can also use a [native installer](#native-installers-for-windows-and-macos)
+when one is available for the version you want.
 
 ## What you need
 
-- A computer or NAS that stays on, with [Docker](https://docs.docker.com/get-docker/) installed.
+- A computer or NAS that stays on. For the container setup, install [Docker](https://docs.docker.com/get-docker/).
 - Your films and shows in folders that computer can read. They can be on the same disk or on a
   network share.
 - Some space for Arc's own data (its database, artwork, previews and backups), which grows
   with your library.
 
 ## Install with Docker Compose
+
+The example uses `:develop` for the current alpha builds. Once a version is available on
+[GitHub Releases](https://github.com/arc-media-server/arc-media-server/releases), use `:release`
+to follow published releases or `:vX.Y.Z` to pin a specific version. The `:latest` tag is an
+alias for `:release` after the first release is published.
 
 <Steps>
 
@@ -25,7 +31,7 @@ computers (arm64), and they include everything Arc needs, FFmpeg included.
    ```yaml title="docker-compose.yml"
    services:
      arc:
-       image: ghcr.io/arc-media-server/arc-media-server:latest
+       image: ghcr.io/arc-media-server/arc-media-server:develop
        container_name: arc
        restart: unless-stopped
        network_mode: host
@@ -127,9 +133,23 @@ recent Intel processor does this with far less work. Add one of these to the `ar
 
 Then turn it on in Arc. See [Hardware acceleration](/docs/watching/hardware/).
 
+## Native installers for Windows and macOS
+
+Open [GitHub Releases](https://github.com/arc-media-server/arc-media-server/releases) and choose
+a release that lists an installer for your platform.
+
+- **Windows**. Run `arc-media-server-windows-x64.exe` and start Arc from the Start menu.
+- **macOS**. Open `arc-media-server-macos-universal.dmg`, drag **Arc Media Server** into
+  **Applications**, then open it. The same installer supports Apple silicon and Intel Macs.
+
+Native installs use your system's FFmpeg and FFprobe for media analysis and conversion.
+See the [native installer instructions](https://github.com/arc-media-server/arc-media-server/blob/main/docs/NATIVE-INSTALLERS.md)
+for FFmpeg setup and information about OS security prompts. Once Arc starts, open
+[http://127.0.0.1:8099](http://127.0.0.1:8099) on that computer and follow [First run](/docs/first-run/).
+
 ## Updating Arc
 
-From your Arc folder:
+For Docker, run these commands from your Arc folder:
 
 ```sh
 docker compose pull
@@ -139,7 +159,5 @@ docker compose up -d
 Arc backs up its database automatically before an update changes it. For a full copy you can
 always go back to, see [Backups](/docs/maintenance/backups/).
 
-:::note[About the `latest` image]
-While Arc is in alpha, `latest` is the development channel: it updates whenever new work is
-added. Version tags will follow with the first releases.
-:::
+For a native install, quit Arc before running the new installer or replacing the app. Arc
+keeps your server data separately from the app.

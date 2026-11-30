@@ -7,7 +7,7 @@ import starlightOpenAPI, { openAPISidebarGroups } from 'starlight-openapi';
 export default defineConfig({
   site: 'https://arcmediaserver.org',
   base: '/docs',
-  // Built into dist/, then copied into ../docs by scripts/publish.mjs (which keeps docs/changes).
+  // The Pages artifact serves this output alongside the static website.
   outDir: './dist',
   trailingSlash: 'always',
   integrations: [
@@ -23,6 +23,7 @@ export default defineConfig({
         ThemeSelect: './src/components/Nothing.astro',
       },
       social: [
+        { icon: 'external', label: 'Arc website', href: '/' },
         { icon: 'github', label: 'GitHub', href: 'https://github.com/arc-media-server/arc-media-server' },
         { icon: 'discord', label: 'Discord', href: 'https://discord.gg/wtJKFSrkAP' },
       ],
