@@ -1,0 +1,57 @@
+---
+title: Episode orders
+description: Match Arc to how your files are numbered, and choose the order you watch a show in.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Some shows have more than one episode order. A show might have been broadcast in one order and
+released on DVD in another, and anime is often numbered from 1 to 500 with no seasons. Arc keeps
+two things apart:
+
+- **File episode order**: how *your files* are numbered. Arc uses it to work out which episode
+  each file is, and where episode titles, descriptions and pictures come from.
+- **Display order**: the order *you browse and watch* the show in.
+
+Usually both are the order the show was first broadcast, and there's nothing to set.
+
+## Set the order for a whole library
+
+<Steps>
+
+1. Open **Settings → Manage libraries** and choose **Edit** on your TV library.
+2. On **Advanced**, choose the **Metadata provider** (TMDB or TheTVDB) and the **File episode
+   order** your files use: TMDB's aired order, or TheTVDB's aired, DVD or absolute order.
+3. Choose **Save**. Arc matches the library's episodes again. Watch history is kept.
+
+</Steps>
+
+![Edit TV Shows, Advanced, with Metadata provider and File episode order](../../../assets/screens/library-edit-advanced.jpg)
+
+## Set the order for one show
+
+When one show's files are numbered differently from the rest (an anime numbered 1 to 500, for
+example):
+
+<Steps>
+
+1. Open the show and choose **More → Edit…**.
+2. Open **Metadata & ordering**.
+3. Set **File episode order** to match that show's files. Arc picks the matching **Display
+   order**; change it if you'd like to watch in another order.
+4. Choose **Save**. Only this show is matched again, and its watch history is kept.
+
+</Steps>
+
+![A show's Edit dialog, Metadata & ordering: file episode order, season labels, display order and specials](../../../assets/screens/show-edit-ordering.jpg)
+
+**Compare orders…** shows the orders side by side, so you can see which one your files follow.
+**Specials in seasons** places specials between the episodes they aired with, where that's
+known.
+
+## Files Arc couldn't place
+
+If a file's number doesn't exist in the order you chose, Arc doesn't hide it. The show gets a
+**Not in This Order** card next to its seasons, with those files in it, and
+[Library Health](/docs/libraries/health/) lists them too. That usually means the show needs a
+different file episode order.

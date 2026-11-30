@@ -1,0 +1,67 @@
+---
+title: Reverse proxy
+description: Put Arc behind Nginx, Caddy, Traefik or Nginx Proxy Manager with its own address.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+If you already run a reverse proxy, it can handle HTTPS for Arc at an address such as
+`https://arc.example.com`.
+
+<Steps>
+
+1. **Give Arc its own hostname**, such as `arc.example.com`. Arc doesn't support living under a
+   path like `example.com/arc`.
+
+2. **Point the proxy at Arc** on port 8099, and make sure it passes on the visitor's address and
+   the protocol in the `X-Forwarded-For` and `X-Forwarded-Proto` headers. Most proxies do this by
+   default. Turning off response buffering helps Arc's live updates and playback arrive
+   promptly.
+
+3. **Tell Arc to trust the proxy.** In **Settings → Access & devices → Network → Trusted
+   proxies**, enter the proxy's address (for example `172.18.0.2`, or `127.0.0.1` if it runs on
+   the same computer outside Docker). Without this, Arc can't tell who is at home and who
+   isn't.
+
+4. **Set the public address.** In **Settings → Access & devices**, turn on **Remote access**,
+   enter your **Public server URL** (`https://arc.example.com`) and turn **off** **Open the port
+   on the router**. Arc's own HTTPS can stay off; the proxy handles it.
+
+5. Choose **Check** to test it, then try Arc on a phone with Wi-Fi turned off to be sure it
+   works from outside.
+
+</Steps>
+
+## Examples
+
+These are starting points. Adjust the address and port to where Arc runs.
+
+**Caddy**
+
+```txt title="Caddyfile"
+arc.example.com {
+    reverse_proxy 192.168.1.20:8099
+}
+```
+
+**Nginx**
+
+```nginx
+server {
+    server_name arc.example.com;
+    listen 443 ssl;
+    # ssl_certificate and ssl_certificate_key for your domain
+
+    location / {
+        proxy_pass http://192.168.1.20:8099;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_http_version 1.1;
+        proxy_buffering off;
+    }
+}
+```
+
+**Nginx Proxy Manager**: add a proxy host for `arc.example.com`, forward to your server's
+address on port 8099, and request an SSL certificate on the SSL tab.

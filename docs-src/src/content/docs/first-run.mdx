@@ -1,0 +1,56 @@
+---
+title: First run
+description: Create your profile and connect Arc's metadata sources the first time you open it.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+The first time you open `http://<your-server>:8099`, Arc walks you through setup. It takes a
+couple of minutes.
+
+<Steps>
+
+1. **Choose a database.** Pick **SQLite (recommended)**. It's built in and needs nothing else.
+   Choose PostgreSQL only if you already run a PostgreSQL server and want Arc to use it. This
+   can't be changed later.
+
+   ![Choose a database, with SQLite recommended and PostgreSQL as the other choice](../../assets/screens/setup-database.jpg)
+
+2. **Create your profile.** Enter your name and a password. You'll be the administrator: the
+   person who manages libraries and settings.
+
+   **Skip the password at home** lets people at home pick their profile without typing the
+   password. Away from home, the password is always needed.
+
+   ![The Welcome step with name, password and Skip the password at home](../../assets/screens/setup-admin.jpg)
+
+3. **Connect to TMDB and TheTVDB.** These free services supply titles, descriptions, artwork and
+   episode lists. Paste your keys if you have them, or choose **Skip for Now** and add them later.
+   See [Metadata keys](/docs/metadata-keys/) for how to get them.
+
+   ![The step for TMDB and TheTVDB keys, with Skip for Now](../../assets/screens/setup-keys.jpg)
+
+4. **Add a library.** Arc opens your libraries with **Add a Library** ready. Carry on with
+   [Add your libraries](/docs/libraries/add/).
+
+</Steps>
+
+:::tip[No keys yet?]
+Arc still works. It names titles from your file and folder names and uses any artwork and `.nfo`
+files beside your media. Add keys later and Arc fills in the rest.
+:::
+
+## Forgotten your password?
+
+Arc has one household password, set here. Each profile can also have its own PIN, and friends
+have their own sign-in. To change the password, sign in as the administrator and go to **Settings →
+Your profile → Change Password**.
+
+If you've forgotten it, run this on the computer running Arc (use the `PUID` and `PGID` from your
+Compose file):
+
+```sh
+docker exec -u 1000:1000 arc ams -reset-password
+```
+
+Arc prints a new password. Sign in with it, then change it in Settings.

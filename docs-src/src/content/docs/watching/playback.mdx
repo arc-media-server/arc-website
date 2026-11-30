@@ -1,0 +1,66 @@
+---
+title: Playback and converting
+description: How Arc plays files as they are where it can, and converts them when a device needs it.
+---
+
+## Playing as it is, or converting
+
+Arc always tries to send a file **as it is** (Direct Play). That keeps the original picture and
+sound and uses almost no work on the server.
+
+When a device can't play a file as it is, for example a browser that can't play a film's audio
+format, Arc changes only what it must:
+
+- **Repackaging**: the picture and sound are fine but the file type isn't. Arc rewraps it, which
+  is quick and keeps the quality.
+- **Converting**: Arc converts the video or audio while you watch. This takes the most work, and
+  a [graphics card](/docs/watching/hardware/) helps a lot.
+
+The **Dashboard** (**Settings → Dashboard**) shows what's playing, on which device, and whether
+it's being converted.
+
+![The Dashboard: Now Playing, Active downloads and the server's CPU, memory and network](../../../assets/screens/dashboard.jpg)
+
+## Video conversion settings
+
+**Settings → Playback & transcoding → Video conversion**:
+
+![Video conversion: hardware acceleration, HDR tone mapping, simultaneous conversions and the temporary folder](../../../assets/screens/settings-converting.jpg)
+
+- **Use hardware acceleration**: convert with your graphics card. See
+  [Hardware acceleration](/docs/watching/hardware/).
+- **HDR tone mapping**: when an HDR video has to be converted for a screen that can't show HDR,
+  Arc adjusts the colours so it doesn't look washed out.
+- **Simultaneous video conversions**: a limit for slower servers. Direct Play and repackaging
+  don't count.
+- **Temporary folder**: where converted pieces are kept while you watch. A fast local disk is
+  best.
+
+## Watching away from home
+
+Streams to devices outside your home can be limited so they fit your internet upload speed. See
+[Remote access](/docs/remote/remote-access/#streaming-quality-away-from-home).
+
+## Skip Intro and Credits
+
+Arc offers **Skip Intro**, **Skip Recap** and **Skip Credits** when it knows where they are. It
+finds them from:
+
+1. Chapters in your files named Opening or Ending.
+2. TheIntroDB, if you add a key.
+3. IntroDB, a free community database. No key is needed.
+4. Its own detection during overnight maintenance: it compares a season's episodes to find the
+   intro, and finds where a film's end credits start.
+
+![Intro & credit detection settings](../../../assets/screens/settings-intro-detection.jpg)
+
+These are in **Settings → Playback & transcoding → Intro & credit detection**. Each library
+chooses whether to offer them, in its **Advanced** settings.
+
+## Also in Playback & transcoding
+
+- **Pre-roll**: a short clip before films, like a cinema intro or a trailer.
+- **Subtitle downloads**: with an OpenSubtitles account, find subtitles from the player when a
+  video doesn't have the ones you want.
+- **Optimized versions**: easy-to-play copies made ahead of time, used instead of converting
+  while you watch. Useful for a server that struggles to convert.

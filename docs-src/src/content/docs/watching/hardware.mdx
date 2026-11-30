@@ -1,0 +1,48 @@
+---
+title: Hardware acceleration
+description: Let a graphics card or Intel Quick Sync convert video, so the server's processor doesn't have to.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Converting video with the processor alone is hard work. A graphics card, or the graphics built
+into many Intel and AMD processors, does it with much less effort. That means more people can
+watch at once, and the server stays cool and quiet.
+
+You only need this when Arc has to convert. Files played as they are (Direct Play) don't use it.
+See [Playback and converting](/docs/watching/playback/).
+
+## Turn it on
+
+<Steps>
+
+1. Give the Arc container your graphics hardware: `/dev/dri` for Intel and AMD, or the NVIDIA
+   Container Toolkit for NVIDIA. See
+   [Install Arc](/docs/install/#use-your-graphics-card-for-converting-optional).
+2. Restart Arc (`docker compose up -d`).
+3. Open **Settings → Playback & transcoding → Video conversion**. Arc checks the computer and
+   lists what it found.
+4. Turn on **Use hardware acceleration**. If there's more than one graphics card, choose one
+   under **Graphics card**, or leave it on **Auto**.
+
+</Steps>
+
+If Arc says **No supported hardware encoder is available**, it couldn't use what the container
+was given, and it converts with the processor instead. Common causes:
+
+- The device line is missing from your Compose file, or the container wasn't restarted.
+- For NVIDIA, the Container Toolkit isn't installed, or the driver on the host is too old.
+- The graphics hardware can't encode the formats Arc needs.
+
+:::note[What has been tested]
+Arc's hardware support is still being checked on real machines. If it works, or doesn't, on
+yours, please share your graphics card and setup on
+[Discord](https://discord.gg/wtJKFSrkAP) or in a
+[GitHub issue](https://github.com/arc-media-server/arc-media-server/issues/new/choose).
+:::
+
+## HDR
+
+When an HDR film needs converting for a screen that can't show HDR, **HDR tone mapping** keeps
+its colours looking right. It's on by default. HDR films played as they are on an HDR TV aren't
+affected.

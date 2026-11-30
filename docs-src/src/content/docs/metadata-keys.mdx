@@ -1,0 +1,51 @@
+---
+title: Metadata keys
+description: Connect Arc to TMDB and TheTVDB so it can fill in titles, descriptions, artwork and episodes.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Arc gets titles, descriptions, artwork, cast and episode lists from two online services:
+
+- **[TMDB](https://www.themoviedb.org/)** (The Movie Database) for films and TV shows. This is
+  the one most people need.
+- **[TheTVDB](https://thetvdb.com/)** for TV shows, if you prefer its episode lists and orders
+  (such as DVD or absolute order for anime).
+
+Each service asks you for your own key. Arc doesn't come with one. Your keys stay on your
+server.
+
+## Get a TMDB key
+
+<Steps>
+
+1. Make a free account at [themoviedb.org](https://www.themoviedb.org/signup).
+2. Open [API settings](https://www.themoviedb.org/settings/api) and request an API key for
+   personal use. TMDB asks a few questions about your project; "Personal media server" is fine.
+3. Copy the **API Key** (the **API Read Access Token** works too).
+
+</Steps>
+
+## Get a TheTVDB key (optional)
+
+TheTVDB's [API information](https://thetvdb.com/api-information) page explains its options and
+how to get a key. You only need it if you want a TV library to use TheTVDB.
+
+## Add your keys to Arc
+
+You can add keys during [First run](/docs/first-run/), or at any time:
+
+<Steps>
+
+1. Open **Settings → Libraries & metadata**.
+2. Under **Metadata providers**, choose **Add Key** next to TMDB or TheTVDB, and paste it.
+
+   ![Metadata providers, with Add Key buttons for TMDB and TheTVDB](../../assets/screens/settings-metadata-providers.jpg)
+
+3. If you've already added libraries, open a library's **•••** menu in the sidebar and choose
+   **Refresh all metadata…** so Arc looks up the titles it has.
+
+</Steps>
+
+Each TV library chooses TMDB or TheTVDB under its **Advanced** settings. A show's details come
+only from its library's provider. See [Episode orders](/docs/libraries/episode-orders/).

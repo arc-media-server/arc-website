@@ -1,0 +1,65 @@
+---
+title: Add your libraries
+description: Point Arc at your film and TV folders. Arc reads them and never changes your files.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+A library is a set of folders with one kind of video in it: **Movies**, **TV Shows** or
+**Other Videos** (home videos, concerts and anything else). Most people start with one Movies
+library and one TV Shows library.
+
+:::note[Arc never changes your media]
+Arc only reads your folders. It never renames, moves, tags or deletes files, and it never writes
+anything beside them.
+:::
+
+## Add a library
+
+<Steps>
+
+1. Open **Settings → Manage libraries** and choose **Add Library**. (Straight after
+   [First run](/docs/first-run/), this is already open.)
+
+2. On **General**, choose the type and give the library a name, such as "Movies" or "TV Shows".
+
+   ![Add a Library, General: the type of library and its name](../../../assets/screens/add-library-type.jpg)
+
+3. On **Folders**, find the folder that holds your videos and choose **Use This Folder**. Add
+   more folders if your videos are spread across disks.
+
+   In Docker, choose the folder *inside the container*, such as `/media/movies`, not the folder
+   on your computer. See [Install Arc](/docs/install/#install-with-docker-compose).
+
+   ![Add a Library, Folders: a folder picker showing /, /mnt, /media, /srv and Home](../../../assets/screens/add-library-folders.jpg)
+
+4. **Advanced** is optional. The defaults suit most libraries: the language for titles and
+   descriptions, which country's age ratings to use, collections, scrubbing previews and Skip
+   Credits. You can change these later.
+
+5. Choose **Add Library**. Arc starts looking through your folders straight away. Titles appear
+   as they're found, and artwork fills in over the next few minutes.
+
+</Steps>
+
+## Change a library later
+
+Open **Settings → Manage libraries** and choose **Edit** on a library to change its name,
+folders or advanced settings. TV libraries also choose their metadata provider and episode order
+here. See [Episode orders](/docs/libraries/episode-orders/).
+
+![Edit TV Shows, Advanced: metadata provider, file episode order, season labels, language and age ratings](../../../assets/screens/library-edit-advanced.jpg)
+
+## When new files arrive
+
+Arc notices new and changed files and adds them on its own, and it also scans on a schedule.
+Some network drives don't report changes, so if something doesn't appear, open the library's
+**•••** menu in the sidebar and choose **Scan library files**. You can change when Arc scans in
+**Settings → Libraries & metadata → Library scanning**.
+
+## Something missing or wrong?
+
+- A title shows the wrong film or show: [Fix a match](/docs/libraries/fix-match/).
+- Files aren't recognised: check [Naming your files](/docs/libraries/naming/).
+- Episodes are in the wrong place: see [Episode orders](/docs/libraries/episode-orders/).
+- For a full check of every library: [Library Health](/docs/libraries/health/).

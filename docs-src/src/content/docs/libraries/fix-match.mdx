@@ -1,0 +1,32 @@
+---
+title: Fix a match
+description: When Arc shows the wrong film or show for your file, pick the right one.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Arc works out what each file is from its name, then searches TMDB or TheTVDB. Occasionally it
+picks the wrong title, for example a remake instead of the original.
+
+<Steps>
+
+1. Open the title's page and choose **More → Fix Match…**.
+2. **How it was identified** shows the name Arc read from your file and what it searched for.
+   That often explains the mix-up.
+3. Under **Find the right movie** (or show), edit the title or year and choose **Search**.
+4. Pick the right result. Arc updates the title's details and artwork. Your files aren't changed
+   and your watch history is kept.
+
+</Steps>
+
+![Fix Match: how Arc identified Dune Part Two from its file name, and a search for the right movie](../../../assets/screens/fix-match.jpg)
+
+:::tip[Make it stick]
+To be certain a file is always matched correctly, put the ID in its folder name, such as
+`The Matrix (1999) {tmdb-603}`. See [Naming your files](/docs/libraries/naming/#make-the-match-certain).
+:::
+
+## Changing details by hand
+
+**More → Edit…** lets you change a title's name, description, artwork and more. Fields you
+change are locked, so later refreshes from TMDB or TheTVDB leave your changes alone.
