@@ -20,16 +20,26 @@ The safest pattern is **the title and the year**, with one folder per film or sh
   - Dune Part Two (2024)
     - Dune Part Two (2024).mp4
   - Blade Runner (1982)
-    - Blade Runner (1982) \{edition-Final Cut\}.mkv
+    - Blade Runner (1982) \{edition-Final Cut\} - 1080p.mkv
+    - Blade Runner (1982) \{edition-Final Cut\} - 2160p.mkv
     - Blade Runner (1982) \{edition-Theatrical\}.mkv
 </FileTree>
 
 - **Title and year**: `Title (Year)` in the file name or the folder name. The year matters: it
   tells *Dune (1984)* from *Dune (2021)*.
-- **Editions**: add `{edition-Director's Cut}` after the year, or a word such as *Extended* or
-  *Theatrical*. Arc shows each edition as a version of the same film.
 - **Split files**: `cd1`, `part1` or `disc1` at the end of the name are joined into one film.
 - **Download names** work too, such as `The.Matrix.1999.1080p.BluRay.x264.mkv`.
+
+### Movie editions and file versions
+
+Use an edition label such as `{edition-Final Cut}` after the title and year. The example above
+creates two library entries, **1982 · Final Cut** and **1982 · Theatrical**, with their own
+watched status and resume points. The two Final Cut files use the same edition label, so they
+share a library entry and can be selected as file versions within it.
+
+For a cut split across several discs or parts, put the same edition label on each part. If you're
+updating an existing library, scan it to pick up the edition names. The movie page in the web app
+links to other cuts available to your profile.
 
 ## TV shows
 

@@ -1,0 +1,44 @@
+---
+title: Offline downloads
+description: Save films and episodes to an iPhone, iPad or Android device before going offline.
+---
+
+The Arc apps for **iPhone and iPad** and **Android phones and tablets** can save films and
+TV episodes for offline viewing. Download over a connection to your Arc server while signed
+in with a profile that has download access. The copy stays on that device.
+
+## Save a film or episodes
+
+- **On iPhone or iPad**, choose **Download** for a film, show, season or episode. For a show
+  or season, pick the episodes you want. Choose a quality if offered, then confirm.
+- **On Android**, tap the download button on a film or episode, or choose **Download Season**
+  for a whole season. To change the quality before saving, use
+  **Settings → Downloads → Download Quality** when available.
+
+Open **Downloads** and wait until the file is ready. Before you leave, try playing the copy
+with your connection turned off.
+
+## Choose a quality
+
+| Quality | When to choose it | What the app saves |
+| --- | --- | --- |
+| **Original** | You have space and your device can play the source file. | The original video, including source HDR and embedded audio and subtitle tracks. |
+| **1080p, 720p or 480p** | You want a smaller file or a copy that's easier for the device to play. | An H.264 MP4 with one stereo AAC track. Supported external text subtitles can be saved separately. |
+
+Available sizes depend on your server and the source. Arc keeps the converted picture at or
+below the source resolution. For HDR sources that Arc can convert, make a smaller SDR copy or
+use **Original** to keep the HDR. Dolby Vision profile 5 uses **Original**.
+
+## Check progress or free space
+
+- **Downloads** on your device shows the status of each copy. Leave the app connected if the
+  server is still preparing the file or the transfer is incomplete.
+- An administrator can open **Dashboard → Active downloads** to see which titles Arc is
+  preparing or transferring. A conversion can wait for playback to free up an encoder. The
+  conversion percentage appears when the server can report it.
+- When you're done, remove the copy from **Downloads** on the device. The server's library
+  file stays in place.
+
+If the app only offers **Original**, check that the server supports converted downloads and
+has FFmpeg available. If **Download** is missing, check the app version, the profile's download
+access and whether the title is currently available on the server.
