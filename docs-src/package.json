@@ -3,8 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node scripts/prepare.mjs && astro dev",
-    "build": "node scripts/prepare.mjs && astro build && node scripts/stage.mjs",
+    "dev": "astro dev",
+    "dev:api": "node scripts/prepare.mjs && astro dev --config astro.api.config.mjs",
+    "build": "node scripts/prepare.mjs && astro build && astro build --config astro.api.config.mjs && node scripts/stage.mjs",
     "preview": "astro preview"
   },
   "dependencies": {

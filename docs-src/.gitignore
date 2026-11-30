@@ -1,6 +1,7 @@
 node_modules/
 .astro/
 dist/
+dist-api/
 site/
 openapi.json
-src/content/docs/developers/client-integration.md
+api-src/content/docs/client-integration.md

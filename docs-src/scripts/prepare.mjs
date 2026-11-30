@@ -22,7 +22,7 @@ async function serverDoc(name) {
 const spec = JSON.parse(await serverDoc('openapi.json'));
 // The server's own page links to its bundled guide; here the guide is a page of these docs.
 spec.info.description = spec.info.description
-  .replace(/\(\/docs\/client-integration\.html\)/g, '(/docs/developers/client-integration/)')
+  .replace(/\(\/docs\/client-integration\.html\)/g, '(/api/client-integration/)')
   .replace("The server's /docs/ page is an\ninteractive viewer of the generated OpenAPI contract.",
     'Every Arc server also serves this reference at its own /docs/ page.');
 // The generated file has no tags; group endpoints by their first path segment so the reference's
@@ -45,8 +45,8 @@ await writeFile(new URL('../openapi.json', import.meta.url), JSON.stringify(spec
 let guide = await serverDoc('CLIENT-INTEGRATION.md');
 guide = guide
   .replace(/^# .*\n+/, '')
-  .replace(/\]\(openapi\.json\)/g, '](/docs/developers/api/)')
-  .replace(/\]\(API\.md\)/g, '](/docs/developers/api/)')
+  .replace(/\]\(openapi\.json\)/g, '](/api/reference/)')
+  .replace(/\]\(API\.md\)/g, '](/api/reference/)')
   .replace(/\]\(([A-Z][A-Z0-9-]*\.md(?:#[^)]*)?)\)/g, `](${server}$1)`)
   .replace(/`\/docs\/client-integration\.html`/g, '`/docs/client-integration.html` (this page)');
 const editUrl = server.replace('/blob/', '/edit/') + 'CLIENT-INTEGRATION.md';
@@ -63,6 +63,6 @@ built.
 :::
 
 ${guide}`;
-const dir = new URL('../src/content/docs/developers/', import.meta.url);
+const dir = new URL('../api-src/content/docs/', import.meta.url);
 await mkdir(dir, { recursive: true });
 await writeFile(new URL('client-integration.md', dir), page);
