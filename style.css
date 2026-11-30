@@ -84,7 +84,7 @@ h3 { font-size: clamp(1.55rem, 2.3vw, 2.05rem); font-weight: 680; }
   .hero h1 { font-size: clamp(2.85rem, 6vw, 4.5rem); }
   .feature { gap: 2rem; }
 }
-@media (max-width: 840px) {
+@media (max-width: 920px) {
   .header { min-height: 4.7rem; flex-wrap: wrap; gap: .65rem; padding-block: .75rem; }
   .header .brand { margin-inline-end: auto; }
   .header .brand img { width: clamp(5.5rem, 26vw, 7rem); }

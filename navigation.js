@@ -1,6 +1,6 @@
 const toggle = document.querySelector('.nav-toggle');
 const links = document.getElementById(toggle.getAttribute('aria-controls'));
-const mobile = window.matchMedia('(max-width: 840px)');
+const mobile = window.matchMedia('(max-width: 920px)');
 
 function closeMenu(restoreFocus = false) {
   toggle.setAttribute('aria-expanded', 'false');
