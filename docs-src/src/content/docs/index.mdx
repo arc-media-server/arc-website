@@ -1,0 +1,38 @@
+---
+title: Arc documentation
+description: Set up Arc Media Server, add your films and shows, and watch them on every screen in your home.
+tableOfContents: false
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+Arc Media Server runs on a computer or NAS in your home. It organises your own films and TV
+shows, adds artwork and details, and streams them to your TV, phone and browser.
+
+:::caution[Arc is in alpha]
+Arc is still being built and tested. Things can change between versions, and the apps aren't in
+the app stores yet. Keep your own copy of anything you can't replace, and please
+[tell us](/docs/maintenance/troubleshooting/#getting-help) when something goes wrong.
+:::
+
+![Arc's Home page in a web browser, with Continue Watching, Recently Added films and shows](../../assets/screens/home.jpg)
+
+## Set up Arc in four steps
+
+<CardGrid>
+  <LinkCard title="1. Install Arc" href="/docs/install/" description="Run Arc with Docker on Linux, Unraid, a NAS, Windows or a Mac." />
+  <LinkCard title="2. First run" href="/docs/first-run/" description="Create your profile in your browser. It takes a couple of minutes." />
+  <LinkCard title="3. Add your libraries" href="/docs/libraries/add/" description="Point Arc at your films and shows. Your files are never changed." />
+  <LinkCard title="4. Start watching" href="/docs/watching/apps/" description="Watch in a browser or install an Arc app on your TV or phone." />
+</CardGrid>
+
+## Coming from Plex or Jellyfin?
+
+Arc reads the same folders and names you already use, so you probably don't need to change
+anything. Arc can also import your watched status, resume points and playlists. See
+[Moving from Plex or Jellyfin](/docs/maintenance/moving-from-plex-jellyfin/).
+
+## Building an app or tool?
+
+Arc has a stable API at `/api/v1`. Start with the [developer overview](/docs/developers/), then
+browse the [API reference](/docs/developers/api/).

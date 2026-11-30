@@ -1,0 +1,65 @@
+---
+title: Remote access
+description: Watch away from home and share with friends, by opening Arc to the internet safely.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+At home, everything works without remote access. Turn it on when you want to watch on your phone
+while you're out, or [share with friends](/docs/people/friends/) who live elsewhere.
+
+There are three ways to reach Arc from outside. Choose one:
+
+| Way | Good for | What you need |
+| --- | --- | --- |
+| **Arc opens a port on your router** | The simplest setup | A router with UPnP, or one where you can forward a port |
+| **A reverse proxy** | You already run one (Nginx Proxy Manager, Caddy, Traefik, SWAG) | Your own domain name. See [Reverse proxy](/docs/remote/reverse-proxy/) |
+| **Tailscale** (a private network between your devices) | Only you and your household, no open ports | Tailscale on the server and each device |
+
+## Option 1: let Arc open the port
+
+<Steps>
+
+1. Open **Settings → Access & devices** and turn on **Remote access**.
+
+   ![Remote Access settings: Remote access, Public server URL, Limit each remote stream and Internet upload speed](../../../assets/screens/settings-remote-access.jpg)
+
+2. Leave **Open the port on the router** on. Arc asks your router to forward the port (using
+   UPnP). If your router doesn't allow that, Arc tells you which port to forward by hand in your
+   router's settings.
+3. Turn on **HTTPS** so connections over the internet are encrypted. **Let's Encrypt (free)**
+   needs a domain name pointing at your home (a free dynamic DNS name works) and the outside port
+   set to 443.
+4. Choose **Check**. Arc tests whether it can be reached from outside.
+
+</Steps>
+
+:::tip[Check says it can't be reached?]
+Many routers can't reach their own outside address from inside the home. Try opening Arc on a
+phone with Wi-Fi turned off. If Arc says your router is behind another router, or your provider
+shares addresses between customers, people outside may not reach Arc even with the port
+forwarded. Tailscale works without opening a port, so it avoids that.
+:::
+
+## Option 2: a reverse proxy
+
+If you already run a reverse proxy, follow [Reverse proxy](/docs/remote/reverse-proxy/).
+
+## Option 3: Tailscale
+
+Install [Tailscale](https://tailscale.com/) on the server and on your devices. Then, in
+**Settings → Access & devices → Network**, choose **Add Tailscale** under **Home networks**, so
+Arc treats your Tailscale devices as being at home.
+
+![Network settings: Allow other devices, Port, Home networks with Add Tailscale, and Trusted proxies](../../../assets/screens/settings-network.jpg)
+
+## Streaming quality away from home
+
+Your home internet's upload speed limits how much can be streamed out at once.
+
+- **Internet upload speed**: run a speed test *on the server's connection* and enter the upload
+  speed. Remote streams share 80% of it.
+- **Limit each remote stream**: cap each stream's quality. Videos that fit the limit play in
+  their original quality; others are converted to fit.
+
+Streams at home aren't affected by either setting.

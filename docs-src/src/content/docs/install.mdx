@@ -1,0 +1,145 @@
+---
+title: Install Arc
+description: Run Arc Media Server with Docker on Linux, Unraid, a NAS, Windows or a Mac.
+---
+
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Arc runs in Docker. There are images for ordinary PCs and NAS boxes (amd64) and for 64-bit ARM
+computers (arm64), and they include everything Arc needs, FFmpeg included.
+
+## What you need
+
+- A computer or NAS that stays on, with [Docker](https://docs.docker.com/get-docker/) installed.
+- Your films and shows in folders that computer can read. They can be on the same disk or on a
+  network share.
+- Some space for Arc's own data (its database, artwork, previews and backups), which grows
+  with your library.
+
+## Install with Docker Compose
+
+<Steps>
+
+1. Make a folder for Arc, for example `arc`, and save this as `docker-compose.yml` inside it:
+
+   ```yaml title="docker-compose.yml"
+   services:
+     arc:
+       image: ghcr.io/arc-media-server/arc-media-server:latest
+       container_name: arc
+       restart: unless-stopped
+       network_mode: host
+       environment:
+         - TZ=Europe/London
+         - PUID=1000
+         - PGID=1000
+       volumes:
+         - ./arc-config:/config
+         - /path/to/movies:/media/movies:ro
+         - /path/to/tv:/media/tv:ro
+   ```
+
+2. Change the parts for your setup:
+
+   - **`TZ`**: your [time zone](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones),
+     such as `America/New_York`. Arc uses it for times shown in the app and its overnight maintenance.
+   - **`/path/to/movies`** and **`/path/to/tv`**: where your films and shows are on this
+     computer. Keep the right-hand side (`/media/movies`) as it is; that's the name Arc sees.
+     Add more lines for more folders. `:ro` means read-only: Arc never changes your media.
+   - **`PUID` and `PGID`**: the account Arc runs as. `1000` suits most Linux computers. Use the
+     same numbers as your other containers if you're not sure (see the tabs below).
+
+3. Open a terminal in that folder and start Arc:
+
+   ```sh
+   docker compose pull
+   docker compose up -d
+   ```
+
+4. In a browser, open `http://<your-server>:8099`, for example `http://192.168.1.20:8099`, and
+   follow [First run](/docs/first-run/).
+
+</Steps>
+
+<Tabs>
+  <TabItem label="Linux">
+  Keep `network_mode: host`. It lets Arc see each device's real address, so it knows who is at
+  home, and lets it open a port on your router for remote access if you want that. Find your
+  `PUID` and `PGID` with `id -u` and `id -g`.
+  </TabItem>
+  <TabItem label="Unraid">
+  Use `PUID=99` and `PGID=100`, as Unraid's other containers do. Put the config folder on your
+  cache or an array share as you would for any app, for example
+  `/mnt/user/appdata/arc:/config`, and map your media shares (such as
+  `/mnt/user/media/movies:/media/movies:ro`).
+  </TabItem>
+  <TabItem label="Windows and Mac">
+  Docker Desktop doesn't support host networking in the same way. Replace the
+  `network_mode: host` line with:
+
+  ```yaml
+      ports:
+        - "8099:8099"
+  ```
+
+  Then add your home network in Arc under **Settings → Access & devices → Network → Home
+  networks** (for example `192.168.1.0/24`), so Arc can tell who is at home.
+  </TabItem>
+  <TabItem label="Synology and other NAS">
+  Use your NAS's container app (Container Manager on Synology) to create a project from the
+  same Compose file. Set `PUID` and `PGID` to a user that can read your media shares, and keep
+  the config folder on the NAS's own disks.
+  </TabItem>
+</Tabs>
+
+:::tip[Keep `/config` on local storage]
+`/config` holds Arc's database, artwork, backups and logs. Keep it on a local disk or SSD. Your
+media can be on a network share, but Arc's database shouldn't be.
+:::
+
+## Use your graphics card for converting (optional)
+
+When a device can't play a file as it is, Arc converts it while you watch. A graphics card or a
+recent Intel processor does this with far less work. Add one of these to the `arc:` section:
+
+<Tabs>
+  <TabItem label="Intel or AMD">
+  ```yaml
+      devices:
+        - /dev/dri:/dev/dri
+  ```
+  </TabItem>
+  <TabItem label="NVIDIA">
+  Install the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
+  first, then add:
+
+  ```yaml
+      deploy:
+        resources:
+          reservations:
+            devices:
+              - driver: nvidia
+                count: all
+                capabilities: [gpu, video]
+  ```
+  </TabItem>
+</Tabs>
+
+Then turn it on in Arc. See [Hardware acceleration](/docs/watching/hardware/).
+
+## Updating Arc
+
+From your Arc folder:
+
+```sh
+docker compose pull
+docker compose up -d
+```
+
+Arc backs up its database automatically before an update changes it. For a full copy you can
+always go back to, see [Backups](/docs/maintenance/backups/).
+
+:::note[About the `latest` image]
+While Arc is in alpha, `latest` is the development channel: it updates whenever new work is
+added. Version tags will follow with the first releases.
+:::

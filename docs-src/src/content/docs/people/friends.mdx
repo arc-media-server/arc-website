@@ -1,0 +1,40 @@
+---
+title: Share with friends
+description: Invite people who don't live with you. They get their own sign-in and see only what you share.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Friends have their own sign-in and see only the libraries you share with them. Their watch
+history and watchlist are their own.
+
+:::caution[Set up remote access first]
+A friend somewhere else needs to reach your server over the internet. Set up
+[Remote access](/docs/remote/remote-access/) before you invite them, then open Arc at its
+outside address (such as `https://arc.example.com`) and create the invite there, so the link
+works away from your home.
+:::
+
+## Invite a friend
+
+<Steps>
+
+1. Open **Settings → Profiles** and choose **Add Friend** at the top.
+2. Enter their name, and choose what they **can watch**, which **libraries** they see and any
+   **labels to hide**, just as for a [household profile](/docs/people/profiles/).
+
+   ![Add a Friend: name, colour, Can watch, libraries and hidden labels](../../../assets/screens/add-friend.jpg)
+
+3. Choose **Save**. Arc makes an **invite link**.
+4. Send the link to your friend. They open it and choose a password. From then on they sign in with
+   their name and that password.
+
+</Steps>
+
+Until they join, the friend shows as **Invited, hasn't joined yet**. If the link is lost, you can
+make a new one; the old one stops working.
+
+## Removing a friend
+
+Open **Settings → Profiles**, choose the friend and **Remove friend**. They can no longer
+sign in.

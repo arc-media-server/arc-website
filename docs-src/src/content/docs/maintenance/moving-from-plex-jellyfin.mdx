@@ -1,0 +1,62 @@
+---
+title: Moving from Plex or Jellyfin
+description: Use your existing folders and bring over watched status, resume points and playlists.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+You don't have to choose straight away. Arc only reads your media, so it can run alongside Plex
+or Jellyfin on the same folders while you try it.
+
+## 1. Add the same folders
+
+Arc understands Plex and Jellyfin folder layouts and names, including ID tags such as
+`{tmdb-603}` and `.nfo` files. Add the folders your other server uses, as in
+[Add your libraries](/docs/libraries/add/). In Docker, mount them read-only into the Arc
+container as well.
+
+If some shows are numbered in DVD or absolute order (common for anime),
+set the same order in Arc. See [Episode orders](/docs/libraries/episode-orders/).
+
+## 2. Import watch history
+
+Let Arc's libraries finish scanning and matching first, so it can find the titles you've
+watched. Then:
+
+<Steps>
+
+1. Open **Settings → Libraries & metadata** and find **Import from another server**.
+
+   ![Import from another server: Plex and Jellyfin, each with Import…](../../../assets/screens/settings-import.jpg)
+
+2. Choose **Import…** next to Plex or Jellyfin.
+   - **Plex**: choose **Sign In with Plex**. Plex opens in a new tab to let Arc read your server;
+     your password never passes through Arc. Then pick the Plex server.
+   - **Jellyfin**: enter your Jellyfin address and an administrator's sign-in.
+3. Choose which Arc profile each person's history goes to.
+4. Start the import.
+
+</Steps>
+
+What comes over:
+
+| | Plex | Jellyfin |
+| --- | --- | --- |
+| Watched status and history | Everyone | Everyone |
+| Resume points and ratings | The account you signed in with | Everyone |
+| Watchlist | The account you signed in with | – |
+| Favourites | – | Everyone |
+| Playlists | The account you signed in with | Everyone |
+| Collections | Yes | Yes |
+
+Arc only reads from Plex and Jellyfin; it doesn't change anything there. It never replaces newer
+progress you've made in Arc, so you can import again later.
+
+## Some differences you may notice
+
+- **One household sign-in.** People at home pick a profile; friends outside your home get their
+  own sign-in. See [Profiles](/docs/people/profiles/) and [Friends](/docs/people/friends/).
+- **One metadata source per library.** A TV library uses TMDB *or* TheTVDB, and gaps aren't
+  filled from the other.
+- **Arc's apps.** Plex and Jellyfin apps can't connect to Arc. Use a browser or the
+  [Arc apps](/docs/watching/apps/).

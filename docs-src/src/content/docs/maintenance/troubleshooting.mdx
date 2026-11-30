@@ -1,0 +1,68 @@
+---
+title: Troubleshooting and help
+description: Common problems, how to collect diagnostics, and where to ask for help.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+## Common problems
+
+**I can't open Arc from another device.**
+Turn on **Settings → Access & devices → Network → Allow other devices**, and use the server's
+address, such as `http://192.168.1.20:8099`, not `localhost`. On Docker Desktop, check that
+port 8099 is mapped (see [Install Arc](/docs/install/)).
+
+**My library is empty after adding it.**
+In Docker, add the folder as the container sees it (`/media/movies`), not your computer's path,
+and check the folder is mounted in your Compose file. Then open the library's **•••** menu and
+choose **Scan library files**.
+
+**Titles have no artwork or descriptions.**
+Add a TMDB key. See [Metadata keys](/docs/metadata-keys/).
+
+**A title is the wrong film or show.**
+See [Fix a match](/docs/libraries/fix-match/).
+
+**Episodes are in the wrong seasons.**
+Your files probably follow a different episode order. See
+[Episode orders](/docs/libraries/episode-orders/).
+
+**Playback stutters or keeps buffering.**
+Check **Settings → Dashboard** while it plays. If Arc is converting, a
+[graphics card](/docs/watching/hardware/) helps. Away from home, set your
+[internet upload speed](/docs/remote/remote-access/#streaming-quality-away-from-home).
+
+**People at home are asked for the password.**
+Arc may not recognise your home network, which is common with Docker Desktop, VPNs and reverse
+proxies. Add it under **Settings → Access & devices → Network → Home networks** (for example
+`192.168.1.0/24`), and if you use a reverse proxy, add it to **Trusted proxies**.
+
+## Collect diagnostics
+
+When something goes wrong, diagnostics help us find the cause.
+
+<Steps>
+
+1. Open **Settings → Maintenance & diagnostics**.
+2. Turn on **Detailed logging**. It turns itself off after 2 hours.
+3. Make the problem happen again.
+4. Choose **Download diagnostics**.
+
+</Steps>
+
+![Diagnostics: Detailed logging, Download diagnostics and API documentation](../../../assets/screens/settings-diagnostics.jpg)
+
+The download has recent logs, build details and what the server was doing, with passwords and
+keys removed. It may include names and file paths, so look through it before sharing it
+publicly.
+
+## Getting help
+
+- **[Discord](https://discord.gg/wtJKFSrkAP)**: ask questions and chat with other people running
+  Arc.
+- **[GitHub issues](https://github.com/arc-media-server/arc-media-server/issues/new/choose)**:
+  report a bug or suggest a feature for the server and web app. Problems with an app go to that
+  app's own repository, linked from the [apps page](/apps/).
+
+Please include your Arc version (**Settings → Your profile → About Arc**), how you run it (Docker on Unraid, for
+example) and what you expected to happen.

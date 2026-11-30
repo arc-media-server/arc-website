@@ -1,0 +1,21 @@
+/* Arc's look: the website's dark greys, Inter, white for chosen and main controls; the teal is the logo's alone. */
+@font-face { font-family: Inter; src: url('/docs/inter.woff2') format('woff2'); font-display: swap; font-weight: 100 900; }
+:root, :root[data-theme='dark'] {
+  --sl-font: Inter, system-ui, sans-serif;
+  --sl-color-accent-low: #2a2c30;
+  --sl-color-accent: #f6f5f0;
+  --sl-color-accent-high: #ffffff;
+  --sl-color-white: #f6f5f0;
+  --sl-color-gray-1: #e4e3df;
+  --sl-color-gray-2: #c4c5c9;
+  --sl-color-gray-3: #b1b3b8;
+  --sl-color-gray-4: #6f7277;
+  --sl-color-gray-5: #33363a;
+  --sl-color-gray-6: #191b1e;
+  --sl-color-black: #111213;
+  --sl-color-text-accent: #ffffff;
+}
+.sl-markdown-content a { color: var(--sl-color-white); text-decoration-color: #6f7277; text-underline-offset: 0.2em; }
+.sl-markdown-content a:hover { text-decoration-color: var(--sl-color-white); }
+.sl-markdown-content img { border-radius: 0.75rem; border: 1px solid #33363a; }
+.site-title img { height: 2rem; width: auto; }

@@ -1,0 +1,116 @@
+---
+title: Naming your files
+description: How to name and arrange films, shows and extras so Arc recognises them.
+---
+
+import { FileTree } from '@astrojs/starlight/components';
+
+Arc understands the names most people already use, including Plex and Jellyfin layouts and
+typical download names. If your library already works in another media server, it will most
+likely work in Arc without changes.
+
+The safest pattern is **the title and the year**, with one folder per film or show.
+
+## Films
+
+<FileTree>
+- Movies
+  - The Matrix (1999)
+    - The Matrix (1999).mkv
+  - Dune Part Two (2024)
+    - Dune Part Two (2024).mp4
+  - Blade Runner (1982)
+    - Blade Runner (1982) \{edition-Final Cut\}.mkv
+    - Blade Runner (1982) \{edition-Theatrical\}.mkv
+</FileTree>
+
+- **Title and year**: `Title (Year)` in the file name or the folder name. The year matters: it
+  tells *Dune (1984)* from *Dune (2021)*.
+- **Editions**: add `{edition-Director's Cut}` after the year, or a word such as *Extended* or
+  *Theatrical*. Arc shows each edition as a version of the same film.
+- **Split files**: `cd1`, `part1` or `disc1` at the end of the name are joined into one film.
+- **Download names** work too, such as `The.Matrix.1999.1080p.BluRay.x264.mkv`.
+
+## TV shows
+
+<FileTree>
+- TV Shows
+  - Breaking Bad (2008)
+    - Season 1
+      - Breaking Bad - S01E01 - Pilot.mkv
+      - Breaking Bad - S01E02.mkv
+    - Season 2
+      - …
+    - Specials
+      - Breaking Bad - S00E01.mkv
+</FileTree>
+
+- **One folder per show**, named after the show (add the year if there's more than one show with
+  that name).
+- **Season folders** such as `Season 1`, `Series 1`, `Staffel 1`, `Saison 1` or `S1`. Specials go
+  in `Specials` or `Season 0`.
+- **Episode numbers** in the file name:
+
+  | Style | Example |
+  | --- | --- |
+  | Season and episode | `S01E02`, or `1x02` |
+  | Several episodes in one file | `S01E01-E02` |
+  | By date (daily shows) | `2024-03-05` |
+  | Absolute number (often anime) | `Show - 012` |
+
+The episode numbers in your files follow one episode order, usually the order the episodes were
+first shown. If yours follow a DVD or absolute order instead, tell Arc: see
+[Episode orders](/docs/libraries/episode-orders/).
+
+## Make the match certain
+
+Add the film's or show's ID in curly or square brackets to the folder or file name. Arc then
+uses it instead of searching by name:
+
+| Provider | Example |
+| --- | --- |
+| TMDB | `The Matrix (1999) {tmdb-603}` or `[tmdbid-603]` |
+| IMDb | `The Matrix (1999) {imdb-tt0133093}` |
+| TheTVDB | `Breaking Bad (2008) {tvdb-81189}` |
+
+An `.nfo` file (such as `movie.nfo` or `tvshow.nfo`) that contains one of these IDs works the same
+way. Arc reads only the IDs from it, not its descriptions or artwork links.
+
+## Extras
+
+Trailers, featurettes and deleted scenes show on their film's or show's page. Put them in a
+folder inside the title's folder:
+
+<FileTree>
+- The Matrix (1999)
+  - The Matrix (1999).mkv
+  - Trailers
+    - Teaser.mkv
+  - Behind The Scenes
+    - Making of.mkv
+</FileTree>
+
+Folder names Arc knows: `Extras`, `Featurettes`, `Behind The Scenes`, `Deleted Scenes`,
+`Interviews`, `Scenes`, `Shorts`, `Trailers` and `Other`. You can also leave an extra beside the
+film and end its name with `-trailer`, `-featurette`, `-behindthescenes` or `-deleted`.
+
+## Your own artwork
+
+Arc uses artwork beside your media when it's there (JPEG, PNG or WebP):
+
+| Picture | File names |
+| --- | --- |
+| Poster | `poster.jpg`, `folder.jpg` or `cover.jpg` |
+| Background | `fanart.jpg`, `backdrop.jpg` or `background.jpg` |
+| Logo | `clearlogo.png` or `logo.png` |
+| Season poster | `season01-poster.jpg` (or `season-specials-poster.jpg`) in the show's folder |
+
+## What Arc skips
+
+Sample files and folders, and system folders such as `@eaDir` (Synology) and `$RECYCLE.BIN`
+(Windows), are ignored.
+
+:::tip[Something still not recognised?]
+Arc never hides a file it can't place. Check **Settings → Library Health**, which lists
+unmatched files and why. See [Library Health](/docs/libraries/health/).
+:::

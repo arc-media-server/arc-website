@@ -1,0 +1,46 @@
+---
+title: Profiles for your household
+description: Give everyone at home their own profile, with their own progress, watchlist and limits.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Each profile has its own Continue Watching, watched status, watchlist, playlists and Home. Profiles
+share your household's sign-in, so at home people just pick who's watching.
+
+![Settings → Profiles, listing Jordan, Alex, Kids and Sam, with a Friends section below](../../../assets/screens/profiles.jpg)
+
+## Add a profile
+
+<Steps>
+
+1. Open **Settings → Profiles** and choose **Add Profile**.
+2. Enter a name and pick a colour.
+3. Optionally choose **Add PIN**. A four-digit PIN is then asked for whenever someone switches to
+   this profile, on every device.
+4. Under **Can watch**, choose what the profile may see:
+   - **Everything**: no restrictions.
+   - **Young children**: rated for ages up to 7.
+   - **Older children**: rated for ages up to 12.
+   - **Teens**: rated for ages up to 15.
+5. Under **Libraries**, leave **All libraries** on, or choose which libraries this profile sees.
+6. Optionally, under **Hide titles labelled**, enter labels such as "Not for kids". Titles with
+   those labels are hidden from this profile. Add labels to a title with **Edit** on its page.
+7. Choose **Save**.
+
+</Steps>
+
+![Add a Profile: name, colour, PIN, Can watch, libraries and hidden labels](../../../assets/screens/add-profile.jpg)
+
+Age ratings follow the country chosen in each library's **Advanced** settings, such as the UK's
+BBFC ratings or US ratings.
+
+## Forgotten PIN
+
+The administrator can reset any profile's PIN: open **Settings → Profiles** and choose **Edit**
+on that profile.
+
+## People outside your home
+
+For friends and family who don't live with you, add a **friend** instead. They get their own
+sign-in and see only what you share. See [Friends](/docs/people/friends/).

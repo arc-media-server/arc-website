@@ -1,0 +1,51 @@
+---
+title: Developers
+description: Build apps, scripts and tools on Arc's stable /api/v1.
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+Every Arc app (Apple, Android, LG and Samsung, Roku and Kodi) talks to the server through one
+HTTP and JSON API at **`/api/v1`**. Your own apps and scripts can use it too.
+
+- **Stable**: endpoints and fields under `/api/v1` aren't renamed or removed. New fields are added
+  over time, so ignore fields you don't know.
+- **Arc's own API**: it isn't Plex- or Jellyfin-compatible, so tools made for those servers
+  need an Arc integration.
+- `/api` without `v1` is the web app's own interface and changes without notice. Don't use it.
+
+<CardGrid>
+  <LinkCard title="Client integration guide" href="/docs/developers/client-integration/" description="Sign in, choose a profile, browse, play and report progress, step by step." />
+  <LinkCard title="API reference" href="/docs/developers/api/" description="Every endpoint, parameter and response, grouped by area." />
+</CardGrid>
+
+## A token for a script or tool
+
+1. In Arc, open **Settings → Access & devices → Devices** and choose **New token for a tool**.
+2. Name it and copy the token. It's shown only once.
+3. Send it with each request as `Authorization: Bearer <token>`, over HTTPS when you're away from
+   home. Never put it in a URL.
+
+A tool token has the same access as the administrator who made it. Revoke it in **Devices** when
+you no longer need it.
+
+```sh
+# Look up a film you already have by its TMDB ID
+curl -H "Authorization: Bearer $ARC_TOKEN" \
+  "http://192.168.1.20:8099/api/v1/items/lookup?provider=tmdb&provider_id=603&kind=movie"
+```
+
+## Your own server's reference
+
+Every Arc server serves the API reference for its own version at `/docs/`, with **Test Request**
+buttons that use your current sign-in. Open it from **Settings → Maintenance & diagnostics → API
+documentation → Open API docs**. The reference on this website follows the latest development
+version, which may be newer than yours.
+
+## Source and contract
+
+- Server source: [arc-media-server](https://github.com/arc-media-server/arc-media-server)
+- The OpenAPI file: [docs/openapi.json](https://github.com/arc-media-server/arc-media-server/blob/main/docs/openapi.json)
+- The list of everything apps may rely on: [docs/api-v1-contract.txt](https://github.com/arc-media-server/arc-media-server/blob/main/docs/api-v1-contract.txt)
+
+If an app needs something `/api/v1` doesn't have yet, open an issue on the server repository.

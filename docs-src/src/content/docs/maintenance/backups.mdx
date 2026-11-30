@@ -1,0 +1,51 @@
+---
+title: Backups
+description: What Arc backs up on its own, and how to keep a full copy you can always go back to.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Your media files are never part of a backup, and Arc never changes them. Backups are about
+Arc's own information: your libraries' matches and edits, episode orders, profiles, settings and
+everyone's watch history.
+
+## Automatic database backups
+
+Arc backs up its database every night during maintenance. It keeps the last 7 daily backups,
+plus one a week for the 4 weeks before that.
+
+It also saves a backup on its own before an update changes the database, before a restore, and
+before a library is removed.
+
+Find them in **Settings → Database and Backup**. **Back Up Now** makes one straight away;
+backups you make yourself are kept until you delete them.
+
+## Restoring a backup
+
+In **Settings → Database and Backup**, choose a backup and **Restore**. Arc goes back to how it
+was at that time, and saves your current database first so you can switch back. Your libraries
+are then rescanned.
+
+## A full backup
+
+Database backups don't include uploaded artwork, certificates or optimized versions. For a copy
+of everything, which is also the best thing to have before a big change:
+
+<Steps>
+
+1. Stop Arc: `docker compose stop`.
+2. Copy the whole config folder (the folder mapped to `/config`, such as `./arc-config`) to
+   another disk.
+3. Note which version of Arc you were running.
+4. Start Arc again: `docker compose start`.
+
+</Steps>
+
+To go back, stop Arc, put the copied folder back in place and start the same version of Arc.
+
+:::note[PostgreSQL]
+If you chose PostgreSQL during setup, **Back Up Now** creates a `.pg.zip` archive of the
+database. Keep that together with a stopped copy of Arc's config folder. The
+[recovery guide](https://github.com/arc-media-server/arc-media-server/blob/main/docs/RECOVERY.md)
+has the details.
+:::
