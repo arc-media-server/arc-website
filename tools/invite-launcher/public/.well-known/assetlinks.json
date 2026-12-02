@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "org.arcmediaserver.android",
+      "sha256_cert_fingerprints": [
+        "F0:5B:5E:1E:FE:87:77:B9:1A:0F:DE:D8:33:9C:4C:84:9B:F4:2E:17:B5:9D:41:B7:DA:63:6D:1E:7A:92:43:AE"
+      ]
+    }
+  }
+]

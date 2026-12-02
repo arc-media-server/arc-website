@@ -1,0 +1,9 @@
+name = "arc-invite-launcher"
+compatibility_date = "2026-12-02"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "app.arcmediaserver.org", custom_domain = true }]
+
+[assets]
+directory = "./public"
+html_handling = "drop-trailing-slash"

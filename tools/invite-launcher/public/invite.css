@@ -1,0 +1,22 @@
+:root {
+  color-scheme: dark;
+  font: 16px/1.5 system-ui, sans-serif;
+  background: #111314;
+  color: #eeefed;
+}
+
+body { margin: 0; }
+main { max-width: 32rem; margin: 0 auto; padding: clamp(2.5rem, 10vh, 6rem) 1.25rem 2rem; }
+h1 { margin: 1.75rem 0 0.5rem; font-size: clamp(1.75rem, 6vw, 2.5rem); line-height: 1.15; }
+p { color: #b9babe; overflow-wrap: anywhere; }
+a { color: inherit; text-underline-offset: 0.2em; }
+a:focus-visible { outline: 2px solid #eeefed; outline-offset: 4px; }
+#continue {
+  display: inline-block;
+  padding: 0.7rem 1rem;
+  border-radius: 0.65rem;
+  background: #eeefed;
+  color: #111314;
+  font-weight: 650;
+  text-decoration: none;
+}
