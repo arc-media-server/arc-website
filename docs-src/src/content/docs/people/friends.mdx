@@ -1,41 +1,67 @@
 ---
 title: Share with friends
-description: Invite people who don't live with you. They get their own sign-in and see only what you share.
+description: Create and manage friend invites, and open Arc after accepting on Android.
 ---
 
 import { Steps } from '@astrojs/starlight/components';
 
-Friends have their own sign-in and see only the libraries you share with them. Their watch
-history and watchlist are their own.
+Friends have their own sign-in, watch history, and watchlist. They see the libraries you share with them.
 
 :::caution[Set up remote access first]
-A friend needs a reachable address for your server. Set up
-[Remote access](/docs/remote/remote-access/) and save your outside address, such as
-`https://arc.example.com`, as the **Public server URL**. Arc uses it for friend invite links.
-If that field is empty, the link uses the address open in your browser. Check the address before
-sending the invite.
+A friend needs to be able to reach your Arc server. Set up
+[Remote access](/docs/remote/remote-access/) and, if you use a public hostname such as
+`https://arc.example.com`, enter it as the **Public server URL**.
+Arc uses that URL first, then the outside address shown in Remote access, then the address
+open in your browser. If you’re sharing with someone away from home, test the address from
+outside your network before sending the invite.
 :::
 
 ## Invite a friend
 
 <Steps>
 
-1. Open **Settings → Profiles** and choose **Add Friend** at the top.
-2. Enter their name, and choose what they **can watch**, which **libraries** they see and any
+1. Open **Settings → Profiles** and choose **Invite a friend**.
+2. Enter their name and choose what they **can watch**, which **libraries** to share, and any
    **labels to hide**, just as for a [household profile](/docs/people/profiles/).
-
-   ![Add a Friend: name, colour, Can watch, libraries and hidden labels](../../../assets/screens/add-friend.jpg)
-
-3. Choose **Save**. Arc makes an **invite link**.
-4. Send the link to your friend. They open it and choose a password. From then on they sign in with
-   their name and that password.
+3. Choose **Save**. Review the shared libraries and the invite address. Use **Check address**
+   if available. That check runs from the server’s network.
+4. Copy the direct invite link and send it to your friend. It can be used once and expires
+   after seven days.
 
 </Steps>
 
-Until they join, the friend shows as **Invited, hasn't joined yet**. If the link is lost, you can
-make a new one; the old one stops working.
+## Accept an invite and start watching
 
-## Removing a friend
+<Steps>
 
-Open **Settings → Profiles**, choose the friend and **Remove friend**. They can no longer
-sign in.
+1. Open the invite from your host. Check the server name and address, then choose a
+   password and select **Accept invite**.
+2. On the confirmation screen, choose **Watch here** to go to Home in the browser.
+   To sign in again later, select **Friend login** with the name on your invite and
+   the password you chose.
+
+</Steps>
+
+### Open the Android app
+
+Install [Arc for Android](/apps/#android-phones) 0.1.268 or newer and use a server
+with Android invite handoff support. Open the invite over **HTTPS in Android Chrome**
+and finish setting your password. The confirmation screen then offers **Open in Arc**.
+
+Tap it and confirm the server in Arc. The app saves the address and signs you in to your
+friend profile. If Android can’t open the app, you can still choose **Watch here** in Chrome.
+If Arc says the app link expired, go back to the confirmation page to prepare a fresh one.
+
+The invite, password, and app handoff are handled by the server you’re joining.
+
+## Manage invitations
+
+In **Settings → Profiles**, look under **Friends** to see the shared libraries and invite status.
+
+- **Invite pending** shows when the link expires. Use **Replace invite** if the link is lost or needs replacing. The old link stops working.
+- **Invite expired** has a **New invite** action. Send the new link to your friend.
+- **Joined** means the friend has set a password. **Reset Password** makes a one-use link
+  they can use to choose a new password.
+
+To remove a friend, choose **Remove friend** beside their profile. This removes their sign-in
+and deletes their Arc watch history and Continue Watching.
