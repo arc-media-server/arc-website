@@ -22,7 +22,7 @@ export default defineConfig({
         { label: 'Watching', items: ['watching/apps', 'watching/playback', 'watching/downloads', 'watching/watch-together', 'watching/hardware'] },
         { label: 'People', items: ['people/profiles', 'people/friends'] },
         { label: 'Away from home', items: ['remote/remote-access', 'remote/reverse-proxy', 'remote/same-address'] },
-        { label: 'Looking after Arc', items: ['maintenance/backups', 'maintenance/moving-from-plex-jellyfin', 'maintenance/troubleshooting'] },
+        { label: 'Looking after Arc', items: ['maintenance/backups', 'maintenance/move-server', 'maintenance/moving-from-plex-jellyfin', 'maintenance/troubleshooting'] },
       ],
     }),
   ],
