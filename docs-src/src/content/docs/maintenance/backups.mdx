@@ -1,51 +1,114 @@
 ---
-title: Backups
-description: What Arc backs up on its own, and how to keep a full copy you can always go back to.
+title: Back up and restore Arc
+description: Save your Arc database or recover the full server on Docker, Windows or macOS.
 ---
 
-import { Steps } from '@astrojs/starlight/components';
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 
-Your media files are never part of a backup, and Arc never changes them. Backups are about
-Arc's own information: your libraries' matches and edits, episode orders, profiles, settings and
-everyone's watch history.
+Use a **database backup** to recover library matches, metadata edits and locks, episode orders,
+profiles, settings, watch history and resume positions. Use a **full server backup** to keep
+uploaded artwork, certificates stored by Arc and other files in its data folder as well.
+Keep your media and any files or deployment settings stored outside Arc's data folder separately.
 
-## Automatic database backups
+## Save a database backup
 
-Arc backs up its database every night during maintenance. It keeps the last 7 daily backups,
-plus one a week for the 4 weeks before that.
+Sign in as an administrator and open **Settings → Database and Backup**. Choose **Back Up Now**
+to save a consistent database snapshot while Arc is running. The page shows where Arc saved it.
+Copy the completed backup file to separate storage if you want it to survive the loss of the
+server's disk.
 
-It also saves a backup on its own before an update changes the database, before a restore, and
-before a library is removed.
+When automatic backups are on, Arc takes daily backups during scheduled maintenance and may wait
+while playback or scanning is active. It keeps the last 7 daily backups and one a week for the
+preceding 4 weeks. Manual backups stay until you delete them. Arc also makes safety copies before
+actions such as a database upgrade, SQLite restore or library removal.
 
-Find them in **Settings → Database and Backup**. **Back Up Now** makes one straight away;
-backups you make yourself are kept until you delete them.
+## Restore a SQLite database backup
 
-## Restoring a backup
+If the backup is on another disk, copy the completed `.db` snapshot back into the `backups`
+subfolder of Arc's data folder with its original filename. In **Settings → Database and Backup**,
+find the date you want, choose **Restore** and confirm. If a scan is active, wait for it to finish.
 
-In **Settings → Database and Backup**, choose a backup and **Restore**. Arc goes back to how it
-was at that time, and saves your current database first so you can switch back. Your libraries
-are then rescanned.
+Arc saves the current database first so you can undo the database restore. After the restore, Arc
+rescans your libraries and may ask you to sign in again using the restored credentials. The
+restore also brings back the library paths and settings from that date.
 
-## A full backup
+If an older database references an uploaded poster that has since been replaced, restore from a
+full copy that contains the old upload or upload the poster again. Database snapshots hold the
+artwork reference, while the image itself lives in the data folder.
 
-Database backups don't include uploaded artwork, certificates or optimized versions. For a copy
-of everything, which is also the best thing to have before a big change:
+## Find and stop your Arc installation
+
+<Tabs>
+  <TabItem label="Docker">
+  From the folder containing your Compose file, run `docker compose stop arc` using the service
+  name in your file in place of `arc` if it differs. On a NAS, you can stop the Arc container
+  from its container manager.
+
+  Copy the host folder or named volume mounted at `/config`. In the
+  [Compose example](/docs/install/#install-with-docker-compose), the host folder is `./arc-config`.
+  </TabItem>
+  <TabItem label="Windows">
+  Right-click Arc's icon in the taskbar notification area and choose **Quit Arc**. The icon may be
+  in the hidden icons menu. Open File Explorer and enter `%LOCALAPPDATA%\Arc Media Server` in the
+  address bar while signed in as the Windows user who runs Arc.
+  </TabItem>
+  <TabItem label="macOS">
+  From Arc's menu bar icon, choose **Quit Arc**. In Finder, choose **Go → Go to Folder**, then
+  enter `~/Library/Application Support/Arc Media Server` while signed in as the user who runs Arc.
+  </TabItem>
+</Tabs>
+
+If Arc runs in a terminal or console window, press **Ctrl+C** there to stop it. If you run the
+server executable yourself, look for the folder passed via `-data` or set in `AMS_DATA`. When
+neither is set, Arc uses the `data` folder relative to its working directory.
+
+## Make a full server backup
 
 <Steps>
 
-1. Stop Arc: `docker compose stop`.
-2. Copy the whole config folder (the folder mapped to `/config`, such as `./arc-config`) to
-   another disk.
-3. Note which version of Arc you were running.
-4. Start Arc again: `docker compose start`.
+1. Record your Arc version and keep the matching installer or Docker image. If you use a
+   moving image tag such as `:develop`, record the exact image digest or keep a copy of the image.
+2. [Stop Arc](#find-and-stop-your-arc-installation) and wait for it to exit.
+3. Copy the entire data folder to separate storage, including any SQLite companion files present.
+   A live copy of `ams.db` on its own can miss recent writes.
+4. Save the configuration you need to start Arc the same way, including your Compose file, any
+   environment settings, external certificates and keys, and any other storage outside the data
+   folder that you want to restore. Keep your media and sidecar files in their own backup.
+5. Start Arc again when the copy finishes. For the Compose example, run `docker compose start arc`.
 
 </Steps>
 
-To go back, stop Arc, put the copied folder back in place and start the same version of Arc.
+Keep the backup private. The database and configuration can contain credentials, access
+information and private keys.
 
-:::note[PostgreSQL]
-If you chose PostgreSQL during setup, **Back Up Now** creates a `.pg.zip` archive of the
-database. Keep that together with a stopped copy of Arc's config folder. The
-[recovery guide](https://github.com/arc-media-server/arc-media-server/blob/main/docs/RECOVERY.md)
-has the details.
-:::
+## Recover a full server backup
+
+<Steps>
+
+1. Stop the Arc instance you're recovering. Set its current data folder aside so you can
+   return to it if needed.
+2. Copy the saved data into an empty location. Reapply the original mount or data folder setting,
+   and make sure the account running Arc can write to it.
+3. Make the media, external certificates and other external files available at the paths Arc
+   expects. Start the Arc version that made the backup.
+4. Confirm you can sign in and see your profiles, watch history, resume positions, metadata edits
+   and uploaded artwork. If Arc opens first-run setup, stop and check which data folder it is using.
+   Play a title from each restored library to verify its folders are readable.
+
+</Steps>
+
+When rolling back Arc itself, use the older version with a backup from before the upgrade.
+An older Arc build cannot open a database already upgraded to a newer schema. If you're changing
+machines as part of recovery, see [Move Arc to another server](/docs/maintenance/move-server/).
+
+## If you use PostgreSQL
+
+**Back Up Now** saves a `.pg.zip` database archive. For a full backup, stop Arc and take a
+PostgreSQL backup or provider snapshot alongside the copy of Arc's data folder. Protect both
+copies, including `database.json`, which contains connection credentials.
+
+Restore into a separate, empty PostgreSQL database using the Arc recovery tool for a `.pg.zip`
+archive or your PostgreSQL backup provider's procedure for other backups. Then connect the stopped
+Arc instance, using a working copy of its data folder, to the restored database. The
+[PostgreSQL recovery instructions](https://github.com/arc-media-server/arc-media-server/blob/main/docs/RECOVERY.md#postgresql-setup-and-recovery)
+cover the commands and connection settings.

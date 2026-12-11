@@ -1,0 +1,55 @@
+---
+title: Move Arc to another server
+description: Transfer an Arc installation, keep existing profiles and watch history, and reconnect your media.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+To move an existing Arc installation, transfer its data folder and make your media available at
+the paths Arc already knows. This keeps your settings, profiles, watch history, matches and edits
+in the same libraries.
+
+<Steps>
+
+1. **Prepare the new host.** Get the same Arc version and check that the new host can read your
+   media, including any network shares. Copy or mount the media separately from Arc's data.
+   See [Install Arc](/docs/install/) for Docker, Windows and macOS installation instructions.
+2. **Stop the old server and take a fresh backup.** Follow
+   [Make a full server backup](/docs/maintenance/backups/#make-a-full-server-backup). Leave the old
+   server stopped during the move so new watch activity and other changes go to one copy.
+3. **Put the saved data on the new host before serving users.** If Arc started when you installed
+   it, quit it before copying the backup into place. Set the new container's `/config` mount or
+   use the [native data folder](/docs/maintenance/backups/#find-and-stop-your-arc-installation).
+   Use an empty writable directory. If you use PostgreSQL, decide whether the new host will connect
+   to the existing database or use a [restored copy](/docs/maintenance/backups/#if-you-use-postgresql).
+   Make sure it can reach the chosen database with the saved connection details.
+4. **Reconnect the media paths.** For Docker, keep the right-hand side of each media mount the
+   same. For example, `/new-disk/films:/media/movies:ro` still lets Arc see `/media/movies`. For
+   native installs, use the same drive letter, share name or mount path where practical. See
+   [If a library path has to change](#if-a-library-path-has-to-change).
+5. **Check the new server before switching over.** Open it directly and confirm you can sign in.
+   Check your libraries, a custom poster, metadata edits, watch history and a resume position.
+   Try playing from each library. Then update any DNS, reverse proxy or router settings to point
+   at the new host. If the server address changes, update the saved address on your devices.
+
+</Steps>
+
+## If a library path has to change
+
+In **Manage libraries**, open **Edit** on the existing library, update its folders and save.
+Changing the folders starts a scan. Keep the same relative folder layout and preserve file
+modification times when copying media. For a library with one folder that you replace with one
+new folder, Arc can reuse existing file records when the relative path, file size and
+modification time match. Moves between Docker and native installs or libraries with several
+folders can need extra review because the stored paths may have a different format or layout.
+
+Wait for the scan and check [Library health](/docs/libraries/health/) for missing or unmatched
+titles before emptying the trash. If you have **Empty trash automatically** enabled, turn it off
+under **Maintenance & diagnostics → Scheduled tasks** before changing paths. Re-enable it once you
+have verified the library.
+
+## If you need to go back
+
+Stop Arc on the new host, point clients and any proxy back to the original server, and start the
+original installation. If the two installations used separate databases, changes made on the new
+server after the move stay in its database. Keep both copies until you are satisfied with the move.
